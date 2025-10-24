@@ -1,0 +1,42 @@
+funcionarios = []
+
+def adicionar_funcionario(nome, cargo, salario):
+    funcionario = {
+        "nome": nome,
+        "cargo": cargo,
+        "salario": salario
+    }
+    funcionarios.append(funcionario)
+    print(f"Funcionário {nome} adicionado com sucesso!")
+
+def listar_funcionarios():
+    if not funcionarios:
+        print("Nenhum funcionário cadastrado.")
+        return
+    print("\n📋 Lista de Funcionários:")
+    for f in funcionarios:
+        print(f"Nome: {f['nome']} | Cargo: {f['cargo']} | Salário: R$ {f['salario']:.2f}")
+
+def buscar_funcionario(nome):
+    encontrados = [f for f in funcionarios if f["nome"].lower() == nome.lower()]
+    if encontrados:
+        print("\n Funcionário(s) encontrado(s):")
+        for f in encontrados:
+            print(f"Nome: {f['nome']} | Cargo: {f['cargo']} | Salário: R$ {f['salario']:.2f}")
+    else:
+        print("Funcionário não encontrado.")
+
+def calcular_media_salarial():
+    if not funcionarios:
+        print("Nenhum funcionário cadastrado para calcular média.")
+        return
+    media = sum(f["salario"] for f in funcionarios) / len(funcionarios)
+    print(f" Média salarial: R$ {media:.2f}")
+
+adicionar_funcionario("Ana", "Gerente", 7000)
+adicionar_funcionario("Carlos", "Analista", 5000)
+adicionar_funcionario("Beatriz", "Assistente", 3000)
+
+listar_funcionarios()
+buscar_funcionario("Carlos")
+calcular_media_salarial()
