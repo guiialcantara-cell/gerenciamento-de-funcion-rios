@@ -13,7 +13,7 @@ def listar_funcionarios():
     if not funcionarios:
         print("Nenhum funcionário cadastrado.")
         return
-    print("\n📋 Lista de Funcionários:")
+    print("\n Lista de Funcionários:")
     for f in funcionarios:
         print(f"Nome: {f['nome']} | Cargo: {f['cargo']} | Salário: R$ {f['salario']:.2f}")
 
